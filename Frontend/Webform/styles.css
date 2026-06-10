@@ -580,6 +580,24 @@ textarea:focus {
   color: var(--muted);
 }
 
+.dashboard-filter-field select[multiple] {
+  min-height: 132px;
+  padding: 8px;
+}
+
+.dashboard-filter-field select[multiple] option {
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+.dashboard-filter-hint {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
 .dashboard-filter-actions {
   display: flex;
   justify-content: flex-end;

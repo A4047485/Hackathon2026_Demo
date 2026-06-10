@@ -1,9 +1,9 @@
 (function () {
   var dashboardState = {
-    country: "all",
-    product: "all",
-    ageGroup: "all",
-    sex: "all",
+    country: [],
+    product: [],
+    ageGroup: [],
+    sex: [],
     filteredCases: []
   };
   var controlsBound = false;
@@ -321,60 +321,78 @@
     });
   }
 
-  function setSelectOptions(selectId, values, allLabel, selectedValue) {
-    var select = document.getElementById(selectId);
+  function normalizeSelectedValues(selectedValues, values) {
+    if (!Array.isArray(selectedValues) || !selectedValues.length) {
+      return [];
+    }
+
+    return selectedValues.filter(function (value) {
+      return values.indexOf(value) !== -1;
+    });
+  }
+
+  function getMultiSelectValues(select) {
     if (!select) {
-      return "all";
+      return [];
     }
 
-    select.innerHTML = [
-      "<option value=\"all\">" + escapeHtml(allLabel) + "</option>"
-    ].concat(values.map(function (value) {
+    return Array.from(select.selectedOptions || []).map(function (option) {
+      return option.value;
+    }).filter(function (value) {
+      return String(value || "").trim().length > 0;
+    });
+  }
+
+  function setSelectOptions(selectId, values, selectedValues) {
+    var select = document.getElementById(selectId);
+    var normalizedValues;
+
+    if (!select) {
+      return [];
+    }
+
+    normalizedValues = normalizeSelectedValues(selectedValues, values);
+
+    select.innerHTML = values.map(function (value) {
       return "<option value=\"" + escapeHtml(value) + "\">" + escapeHtml(value) + "</option>";
-    })).join("");
+    }).join("");
 
-    if (selectedValue !== "all" && values.indexOf(selectedValue) !== -1) {
-      select.value = selectedValue;
-      return selectedValue;
-    }
+    Array.from(select.options).forEach(function (option) {
+      option.selected = normalizedValues.indexOf(option.value) !== -1;
+    });
 
-    select.value = "all";
-    return "all";
+    return normalizedValues;
   }
 
   function renderFilterOptions(cases) {
     dashboardState.country = setSelectOptions(
       "dashboardCountryFilter",
       uniqueSorted(cases.map(getCountry)),
-      "All countries",
       dashboardState.country
     );
     dashboardState.product = setSelectOptions(
       "dashboardProductFilter",
       uniqueSorted(cases.map(function (item) { return item.suspectProduct || "Unknown"; })),
-      "All products",
       dashboardState.product
     );
     dashboardState.ageGroup = setSelectOptions(
       "dashboardAgeGroupFilter",
       AGE_GROUP_ORDER,
-      "All age groups",
       dashboardState.ageGroup
     );
     dashboardState.sex = setSelectOptions(
       "dashboardSexFilter",
       SEX_ORDER,
-      "All sexes",
       dashboardState.sex
     );
   }
 
   function getActiveFilters() {
     return [
-      dashboardState.country !== "all" ? { label: "Country", value: dashboardState.country } : null,
-      dashboardState.product !== "all" ? { label: "Product", value: dashboardState.product } : null,
-      dashboardState.ageGroup !== "all" ? { label: "Age group", value: dashboardState.ageGroup } : null,
-      dashboardState.sex !== "all" ? { label: "Sex", value: dashboardState.sex } : null
+      dashboardState.country.length ? { label: "Country", value: dashboardState.country.join(", ") } : null,
+      dashboardState.product.length ? { label: "Product", value: dashboardState.product.join(", ") } : null,
+      dashboardState.ageGroup.length ? { label: "Age group", value: dashboardState.ageGroup.join(", ") } : null,
+      dashboardState.sex.length ? { label: "Sex", value: dashboardState.sex.join(", ") } : null
     ].filter(Boolean);
   }
 
@@ -590,16 +608,16 @@
 
   function applyFilters(cases) {
     return cases.filter(function (item) {
-      if (dashboardState.country !== "all" && getCountry(item) !== dashboardState.country) {
+      if (dashboardState.country.length && dashboardState.country.indexOf(getCountry(item)) === -1) {
         return false;
       }
-      if (dashboardState.product !== "all" && (item.suspectProduct || "Unknown") !== dashboardState.product) {
+      if (dashboardState.product.length && dashboardState.product.indexOf(item.suspectProduct || "Unknown") === -1) {
         return false;
       }
-      if (dashboardState.ageGroup !== "all" && getPatientAgeGroup(item) !== dashboardState.ageGroup) {
+      if (dashboardState.ageGroup.length && dashboardState.ageGroup.indexOf(getPatientAgeGroup(item)) === -1) {
         return false;
       }
-      if (dashboardState.sex !== "all" && getSex(item) !== dashboardState.sex) {
+      if (dashboardState.sex.length && dashboardState.sex.indexOf(getSex(item)) === -1) {
         return false;
       }
       return true;
@@ -782,7 +800,7 @@
         return;
       }
       element.addEventListener("change", function () {
-        dashboardState[control.key] = element.value;
+        dashboardState[control.key] = getMultiSelectValues(element);
         renderDashboard(app);
       });
     });
@@ -790,10 +808,10 @@
     resetButton = document.getElementById("dashboardResetFiltersBtn");
     if (resetButton) {
       resetButton.addEventListener("click", function () {
-        dashboardState.country = "all";
-        dashboardState.product = "all";
-        dashboardState.ageGroup = "all";
-        dashboardState.sex = "all";
+        dashboardState.country = [];
+        dashboardState.product = [];
+        dashboardState.ageGroup = [];
+        dashboardState.sex = [];
         renderDashboard(app);
       });
     }

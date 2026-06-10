@@ -385,27 +385,27 @@
               <div class="dashboard-filter-grid">
                 <div class="dashboard-filter-field">
                   <label for="dashboardCountryFilter">Country</label>
-                  <select id="dashboardCountryFilter">
-                    <option value="all">All countries</option>
+                  <select id="dashboardCountryFilter" multiple size="5" aria-describedby="dashboardCountryFilterHint">
                   </select>
+                  <small id="dashboardCountryFilterHint" class="dashboard-filter-hint">Select one or more. Leave blank to include all countries.</small>
                 </div>
                 <div class="dashboard-filter-field">
                   <label for="dashboardProductFilter">Product</label>
-                  <select id="dashboardProductFilter">
-                    <option value="all">All products</option>
+                  <select id="dashboardProductFilter" multiple size="5" aria-describedby="dashboardProductFilterHint">
                   </select>
+                  <small id="dashboardProductFilterHint" class="dashboard-filter-hint">Select one or more. Leave blank to include all products.</small>
                 </div>
                 <div class="dashboard-filter-field">
                   <label for="dashboardAgeGroupFilter">Patient age group</label>
-                  <select id="dashboardAgeGroupFilter">
-                    <option value="all">All age groups</option>
+                  <select id="dashboardAgeGroupFilter" multiple size="5" aria-describedby="dashboardAgeGroupFilterHint">
                   </select>
+                  <small id="dashboardAgeGroupFilterHint" class="dashboard-filter-hint">Select one or more. Leave blank to include all age groups.</small>
                 </div>
                 <div class="dashboard-filter-field">
                   <label for="dashboardSexFilter">Sex</label>
-                  <select id="dashboardSexFilter">
-                    <option value="all">All sexes</option>
+                  <select id="dashboardSexFilter" multiple size="5" aria-describedby="dashboardSexFilterHint">
                   </select>
+                  <small id="dashboardSexFilterHint" class="dashboard-filter-hint">Select one or more. Leave blank to include all sexes.</small>
                 </div>
               </div>
               <div class="dashboard-filter-actions">
