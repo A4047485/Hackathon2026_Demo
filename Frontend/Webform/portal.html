@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StellaSignal Connect | External Safety Intake</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="portal-body">
+  <div class="portal-shell">
+    <header class="portal-topbar">
+      <div class="portal-brand-block">
+        <div class="portal-brand-row brand-lockup">
+          <div class="logo-symbol" aria-hidden="true">
+            <span class="logo-arm logo-arm-red logo-arm-left"></span>
+            <span class="logo-arm logo-arm-gray logo-arm-vertical"></span>
+            <span class="logo-arm logo-arm-gray logo-arm-right"></span>
+            <span class="logo-arm logo-arm-red logo-arm-center"></span>
+          </div>
+          <div>
+            <p class="brand-kicker portal-kicker">Public safety reporting</p>
+            <h1 class="wordmark portal-wordmark">
+              <span class="wordmark-stella">Stella</span><span class="wordmark-signal">Signal</span>
+              <span class="portal-wordmark-sub">Connect</span>
+            </h1>
+          </div>
+        </div>
+        <p class="portal-copy">
+          Report a suspected side effect for an Astellas product through guided chat,
+          a structured webform, or a voice message.
+        </p>
+      </div>
+      <div class="portal-topbar-actions">
+        <div class="portal-meta-pill">
+          <span class="portal-meta-label">Always on</span>
+          <strong>24/7 intake</strong>
+        </div>
+        <a class="ghost-btn link-btn portal-link-btn" href="index.html">Open StellaSignal</a>
+      </div>
+    </header>
+
+    <section class="portal-hero" aria-label="How to report a side effect">
+      <div class="portal-hero-feature">
+        <div class="portal-hero-copy-block">
+          <div class="portal-hero-copy">
+            <p>
+              A side effect is an unwanted effect that happens when you take a medicine at the normal dose.
+            </p>
+            <div class="portal-side-effect-note">
+              <p><strong>In simple terms:</strong></p>
+              <ul class="portal-side-effect-list">
+                <li><strong>Main effect:</strong> what the medicine is meant to do, such as relieving pain.</li>
+                <li><strong>Side effect:</strong> an additional unwanted effect, such as feeling sleepy or sick.</li>
+              </ul>
+            </div>
+            <p>
+              If you think an Astellas product may have caused a side effect, choose one of the reporting options below.
+            </p>
+          </div>
+        </div>
+        <div class="portal-hero-media">
+          <img
+            class="portal-side-effect-image"
+            src="data/SideEffects.png"
+            alt="Word cloud showing possible side effects such as diarrhoea, dizziness, headache, rash, nausea, and insomnia"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="portal-ribbon" aria-label="Reporter support promise">
+      <div class="portal-ribbon-item">
+        <strong>Patient-first experience</strong>
+        <span>Clear prompts and guided completion for mandatory criteria</span>
+      </div>
+      <div class="portal-ribbon-item">
+        <strong>Standardized intake</strong>
+        <span>Every channel feeds the same downstream safety workflow</span>
+      </div>
+      <div class="portal-ribbon-item">
+        <strong>Operational visibility</strong>
+        <span>Cases can be monitored, trended, and escalated in one dashboard</span>
+      </div>
+    </section>
+
+    <section class="card portal-card">
+      <div class="card-header">
+        <div>
+          <p class="eyebrow">Select an intake path</p>
+          <h3>Choose how to submit a case</h3>
+          <p class="portal-section-copy">
+            Choose the reporting method that works best for you. Each option captures the same core
+            safety details needed for review.
+          </p>
+        </div>
+      </div>
+      <div class="channel-grid" role="tablist" aria-label="External intake channels">
+        <button class="channel-card active" type="button" data-channel="chatbot">
+          <span class="channel-icon">💬</span>
+          <span class="channel-tag">Guided conversation</span>
+          <strong>Interactive chatbot</strong>
+          <p>Step-by-step guided questioning to capture the minimum information needed.</p>
+        </button>
+        <button class="channel-card" type="button" data-channel="webform">
+          <span class="channel-icon">📝</span>
+          <span class="channel-tag">Structured submission</span>
+          <strong>Public webform</strong>
+          <p>A structured reporting form for patients, caregivers, and healthcare professionals.</p>
+        </button>
+        <button class="channel-card" type="button" data-channel="voice">
+          <span class="channel-icon">🎙️</span>
+          <span class="channel-tag">Natural voice capture</span>
+          <strong>Voice message</strong>
+          <p>Record or upload a voice note, then confirm the key structured safety details.</p>
+        </button>
+      </div>
+    </section>
+
+    <section id="chatbotPanel" class="portal-panel active" aria-labelledby="chatbotHeading">
+      <div class="portal-layout">
+        <section class="card portal-card span-two-mobile">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">Channel 1</p>
+              <h3 id="chatbotHeading">Interactive chatbot intake</h3>
+            </div>
+            <span id="chatbotBadge" class="status-badge warn">ICH incomplete</span>
+          </div>
+          <div class="chatbot-layout">
+            <div class="chatbot-window">
+              <div class="chatbot-window-header">
+                <div>
+                  <p class="eyebrow">Conversation assistant</p>
+                  <h4>Tell us what happened in a natural conversation</h4>
+                </div>
+                <span class="portal-meta-pill chatbot-meta-pill">Guided intake</span>
+              </div>
+              <div id="chatbotMessages" class="chatbot-messages"></div>
+              <form id="chatbotStepForm" class="chatbot-step-form" novalidate>
+                <div class="chatbot-composer-meta">
+                  <label id="chatbotPromptLabel" class="chatbot-current-question" for="chatbotAnswerField"></label>
+                  <p class="helper-copy chatbot-composer-hint">
+                    Answer in your own words or choose the best option below.
+                  </p>
+                </div>
+                <div id="chatbotInlineError" class="inline-error hidden"></div>
+                <div class="chatbot-composer-row">
+                  <div id="chatbotInputHost" class="chatbot-input-host"></div>
+                  <button type="submit" class="primary-btn chatbot-send-btn">Send</button>
+                </div>
+              </form>
+            </div>
+            <aside class="chatbot-sidecard">
+              <div class="support-note">
+                <strong>How this works</strong>
+                <p>
+                  The assistant asks one question at a time, confirms your answers in the chat, and still
+                  captures the structured safety fields StellaSignal needs for downstream review.
+                </p>
+              </div>
+              <div class="card inset-card">
+                <div class="card-header compact">
+                  <div>
+                    <p class="eyebrow">Readiness</p>
+                    <h3>ICH completeness</h3>
+                    <p class="helper-copy">
+                      ICH refers to the core internationally recognized safety-reporting fields used to
+                      assess whether a case contains the minimum information needed for pharmacovigilance review.
+                      Completing these fields helps the safety team validate, route, and follow up on the case faster.
+                    </p>
+                  </div>
+                </div>
+                <div id="chatbotChecklist" class="checklist-panel"></div>
+                <div id="chatbotSummary" class="detail-panel compact-panel"></div>
+                <div id="chatbotSubmitError" class="inline-error hidden"></div>
+                <div class="button-row">
+                  <button id="chatbotSubmitBtn" type="button" class="primary-btn">Submit chatbot report</button>
+                  <button id="chatbotRestartBtn" type="button" class="secondary-btn">Restart chat</button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="webformPanel" class="portal-panel" aria-labelledby="webformHeading">
+      <div class="portal-layout">
+        <section class="card portal-card span-two-mobile">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">Channel 2</p>
+              <h3 id="webformHeading">Public webform intake</h3>
+            </div>
+            <span id="webformBadge" class="status-badge warn">ICH incomplete</span>
+          </div>
+          <div class="content-grid two-col portal-form-grid">
+            <form id="externalWebform" novalidate>
+              <fieldset>
+                <legend>Who is reporting?</legend>
+                <div class="form-grid two-col">
+                  <div>
+                    <label for="webReporterType">Reporter type <span class="required">*</span></label>
+                    <select id="webReporterType" name="reporterType">
+                      <option value="patient">Patient</option>
+                      <option value="carer">Caregiver</option>
+                      <option value="hcp">Healthcare professional</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="webReporterCountry">Reporter country <span class="required">*</span></label>
+                    <select id="webReporterCountry" name="reporterCountry">
+                      <option value="">Select country</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-grid two-col">
+                  <div>
+                    <label for="webReporterName">Your name or initials <span class="required">*</span></label>
+                    <input id="webReporterName" name="reporterName" placeholder="Name or initials" />
+                  </div>
+                  <div>
+                    <label for="webReporterContact">Email or phone <span class="required">*</span></label>
+                    <input id="webReporterContact" name="reporterContact" placeholder="Email or phone" />
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Patient and event information</legend>
+                <div class="form-grid two-col">
+                  <div>
+                    <label for="webPatientId">Identifiable patient <span class="required">*</span></label>
+                    <input id="webPatientId" name="patientId" placeholder="Patient initials or identifier" />
+                  </div>
+                  <div>
+                    <label for="webPatientAgeOrDob">Age or date of birth <span class="required">*</span></label>
+                    <input id="webPatientAgeOrDob" name="patientAgeOrDob" placeholder="e.g. 54 years / 1970-02-14" />
+                    <p class="helper-copy">Use age text or DOB in YYYY-MM-DD format. DOB must be earlier than today.</p>
+                  </div>
+                </div>
+                <div class="form-grid two-col">
+                  <div>
+                    <label for="webPatientSex">Patient sex <span class="required">*</span></label>
+                    <select id="webPatientSex" name="patientSex">
+                      <option value="">Select</option>
+                      <option value="Female">Female</option>
+                      <option value="Male">Male</option>
+                      <option value="Intersex">Intersex</option>
+                      <option value="Unknown">Unknown</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="webPatientCountry">Patient country</label>
+                    <select id="webPatientCountry" name="patientCountry">
+                      <option value="">Optional if same as reporter</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-grid two-col">
+                  <div>
+                    <label for="webProduct">Suspect product <span class="required">*</span></label>
+                    <select id="webProduct" name="suspectProduct">
+                      <option value="">Select product</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="webDosageForm">Dosage form</label>
+                    <select id="webDosageForm" name="dosageForm">
+                      <option value="">Select dosage form</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-grid two-col">
+                  <div>
+                    <label for="webBatchLotSerialNumber">Batch / lot / serial number</label>
+                    <input id="webBatchLotSerialNumber" name="batchLotSerialNumber" placeholder="Batch, lot, or serial number" />
+                  </div>
+                  <div>
+                    <label for="webExpiryDate">Expiry date</label>
+                    <input id="webExpiryDate" name="expiryDate" type="date" />
+                  </div>
+                </div>
+                <div class="support-note soft-note inline-guidance">
+                  <strong>Finding batch or lot information</strong>
+                  <p>Check the outer carton, blister strip, ampoule, vial, or bottle label near the expiry date. A packaging image can be added later.</p>
+                </div>
+                <div class="form-grid two-col">
+                  <div>
+                    <label for="webSerious">Serious?</label>
+                    <select id="webSerious" name="serious">
+                      <option value="unknown">Unknown</option>
+                      <option value="yes">Yes</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label for="webAeDescription">Adverse event description <span class="required">*</span></label>
+                  <textarea id="webAeDescription" name="aeDescription" placeholder="Describe what happened, when it happened, and what impact it had"></textarea>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Follow-up preferences</legend>
+                <div class="form-grid two-col">
+                  <div>
+                    <label for="webConsent">May we contact you for follow-up?</label>
+                    <select id="webConsent" name="contactConsent">
+                      <option value="yes">Yes</option>
+                      <option value="no">No</option>
+                      <option value="unknown">Unknown</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="webPriority">Priority</label>
+                    <select id="webPriority" name="priority">
+                      <option value="Routine">Routine</option>
+                      <option value="Priority">Priority</option>
+                      <option value="Critical">Critical</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label for="webFollowUpNotes">Additional context or preferred follow-up times</label>
+                  <textarea id="webFollowUpNotes" name="followUpNotes" placeholder="Anything else that would help the safety team review this case"></textarea>
+                </div>
+              </fieldset>
+
+              <input type="hidden" name="sourceChannel" value="public-webform" />
+              <input type="hidden" name="caseStatus" value="New" />
+              <input type="hidden" name="intakeExperience" value="External portal" />
+              <input type="hidden" name="externalSourceDetail" value="Public webform" />
+
+              <div id="webformError" class="inline-error hidden"></div>
+              <div class="button-row">
+                <button type="submit" class="primary-btn">Submit webform report</button>
+                <button type="button" class="secondary-btn" id="webformResetBtn">Clear form</button>
+              </div>
+            </form>
+
+            <aside class="card sticky-card inset-card">
+              <div class="card-header compact">
+                <div>
+                  <p class="eyebrow">Validation monitor</p>
+                  <h3>Readiness for routing</h3>
+                  <p class="helper-copy">
+                    ICH completeness means the report includes the essential internationally recognized
+                    details needed to review a suspected adverse event. The more complete the case is,
+                    the easier it is to triage correctly, avoid delays, and contact the reporter if clarification is needed.
+                  </p>
+                </div>
+              </div>
+              <div id="webformChecklist" class="checklist-panel"></div>
+              <div class="support-note soft-note">
+                <strong>Routing behavior</strong>
+                <p>
+                  When complete, the record is pushed into the same local case workspace used by the internal
+                  reporting and dashboard experience.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="voicePanel" class="portal-panel" aria-labelledby="voiceHeading">
+      <div class="portal-layout">
+        <section class="card portal-card span-two-mobile">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">Channel 3</p>
+              <h3 id="voiceHeading">Voice message submission</h3>
+            </div>
+            <span id="voiceBadge" class="status-badge warn">ICH incomplete</span>
+          </div>
+          <div class="content-grid two-col portal-form-grid">
+            <form id="voiceForm" novalidate>
+              <fieldset>
+                <legend>Voice note capture</legend>
+                <p class="helper-copy">
+                  Voice note capture lets a reporter speak naturally instead of typing everything first.
+                  In this experience, the user can upload a recorded audio message describing the side effect,
+                  then review and confirm the key structured safety details needed to complete the case.
+                </p>
+                <div class="portal-upload voice-capture-panel">
+                  <label for="voiceFile">Upload a voice note or record in browser</label>
+                  <input id="voiceFile" type="file" accept="audio/*" />
+                  <div class="button-row voice-capture-actions">
+                    <button id="voiceRecordBtn" type="button" class="secondary-btn">Start recording</button>
+                    <button id="voiceStopBtn" type="button" class="ghost-btn" disabled>Stop recording</button>
+                    <button id="voiceTranscribeBtn" type="button" class="ghost-btn">Generate transcript</button>
+                    <button id="voiceTranscriptTemplateBtn" type="button" class="ghost-btn">Insert transcript template</button>
+                  </div>
+                  <div id="voiceCaptureStatus" class="voice-capture-status" aria-live="polite">
+                    Upload an audio file or use your microphone to capture a voice note.
+                  </div>
+                  <div id="voiceFileMeta" class="voice-file-meta helper-copy">No audio selected yet.</div>
+                  <audio id="voiceAudioPreview" class="voice-audio-preview hidden" controls preload="none"></audio>
+                  <p class="helper-copy">
+                    Audio can be transcribed through a locally running speech-to-text service.
+                    Review the generated transcript before submitting so the structured fields still reflect the reporter’s meaning.
+                  </p>
+                </div>
+                <div>
+                  <label for="voiceTranscript">Voice message transcript or summary</label>
+                  <textarea id="voiceTranscript" name="voiceTranscript" placeholder="Paste or summarize the voice message here"></textarea>
+                  <p id="voiceTranscriptHint" class="helper-copy">
+                    After recording or upload, paste a transcript or summarize the event, patient, product, and reporter details here.
+                  </p>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Confirm structured safety details</legend>
+                <div class="form-grid two-col">
+                  <div>
+                    <label for="voiceReporterType">Reporter type <span class="required">*</span></label>
+                    <select id="voiceReporterType" name="reporterType">
+                      <option value="patient">Patient</option>
+                      <option value="carer">Caregiver</option>
+                      <option value="hcp">Healthcare professional</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="voiceReporterCountry">Reporter country <span class="required">*</span></label>
+                    <select id="voiceReporterCountry" name="reporterCountry">
+                      <option value="">Select country</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-grid two-col">
+                  <div>
+                    <label for="voiceReporterName">Identifiable reporter <span class="required">*</span></label>
+                    <input id="voiceReporterName" name="reporterName" placeholder="Name or initials" />
+                  </div>
+                  <div>
+                    <label for="voiceReporterContact">Reporter contact <span class="required">*</span></label>
+                    <input id="voiceReporterContact" name="reporterContact" placeholder="Phone number or email" />
+                  </div>
+                </div>
+                <div class="form-grid two-col">
+                  <div>
+                    <label for="voicePatientId">Identifiable patient <span class="required">*</span></label>
+                    <input id="voicePatientId" name="patientId" placeholder="Patient initials or identifier" />
+                  </div>
+                  <div>
+                    <label for="voicePatientAgeOrDob">Age or date of birth <span class="required">*</span></label>
+                    <input id="voicePatientAgeOrDob" name="patientAgeOrDob" placeholder="e.g. 45 years / 1980-04-11" />
+                    <p class="helper-copy">Use age text or DOB in YYYY-MM-DD format. DOB must be earlier than today.</p>
+                  </div>
+                </div>
+                <div class="form-grid two-col">
+                  <div>
+                    <label for="voicePatientSex">Patient sex <span class="required">*</span></label>
+                    <select id="voicePatientSex" name="patientSex">
+                      <option value="">Select</option>
+                      <option value="Female">Female</option>
+                      <option value="Male">Male</option>
+                      <option value="Intersex">Intersex</option>
+                      <option value="Unknown">Unknown</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="voiceProduct">Suspect product <span class="required">*</span></label>
+                    <select id="voiceProduct" name="suspectProduct">
+                      <option value="">Select product</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-grid two-col">
+                  <div>
+                    <label for="voiceDosageForm">Dosage form</label>
+                    <select id="voiceDosageForm" name="dosageForm">
+                      <option value="">Select dosage form</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="voiceExpiryDate">Expiry date</label>
+                    <input id="voiceExpiryDate" name="expiryDate" type="date" />
+                  </div>
+                </div>
+                <div>
+                  <label for="voiceBatchLotSerialNumber">Batch / lot / serial number</label>
+                  <input id="voiceBatchLotSerialNumber" name="batchLotSerialNumber" placeholder="Batch, lot, or serial number" />
+                  <div class="support-note soft-note inline-guidance">
+                    <strong>Finding batch or lot information</strong>
+                    <p>Check the outer carton, blister strip, ampoule, vial, or bottle label near the expiry date. A packaging image can be added later.</p>
+                  </div>
+                </div>
+                <div>
+                  <label for="voiceAeDescription">Adverse event description <span class="required">*</span></label>
+                  <textarea id="voiceAeDescription" name="aeDescription" placeholder="Summarize the event captured in the voice note"></textarea>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Operational follow-up</legend>
+                <div class="form-grid two-col">
+                  <div>
+                    <label for="voiceSerious">Serious?</label>
+                    <select id="voiceSerious" name="serious">
+                      <option value="unknown">Unknown</option>
+                      <option value="yes">Yes</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="voiceConsent">Permission to contact for follow-up?</label>
+                    <select id="voiceConsent" name="contactConsent">
+                      <option value="yes">Yes</option>
+                      <option value="no">No</option>
+                      <option value="unknown">Unknown</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label for="voiceFollowUpNotes">Additional notes</label>
+                  <textarea id="voiceFollowUpNotes" name="followUpNotes" placeholder="Capture any missing details or follow-up actions"></textarea>
+                </div>
+              </fieldset>
+
+              <input type="hidden" name="sourceChannel" value="voice-message" />
+              <input type="hidden" name="caseStatus" value="New" />
+              <input type="hidden" name="priority" value="Priority" />
+              <input type="hidden" name="intakeExperience" value="External portal" />
+              <input type="hidden" name="externalSourceDetail" value="Voice message" />
+
+              <div id="voiceError" class="inline-error hidden"></div>
+              <div class="button-row">
+                <button type="submit" class="primary-btn">Submit voice report</button>
+                <button type="button" class="secondary-btn" id="voiceResetBtn">Clear submission</button>
+              </div>
+            </form>
+
+            <aside class="card sticky-card inset-card">
+              <div class="card-header compact">
+                <div>
+                  <p class="eyebrow">Voice validation</p>
+                  <h3>Structured completion monitor</h3>
+                  <p class="helper-copy">
+                    ICH is the standard framework used to capture the key facts required for a usable safety report.
+                    Checking completeness here helps ensure the voice submission can be reviewed consistently and progressed without missing critical details.
+                  </p>
+                </div>
+              </div>
+              <div id="voiceChecklist" class="checklist-panel"></div>
+              <div class="support-note soft-note">
+                <strong>Design intent</strong>
+                <p>
+                  Voice capture supports reporters who prefer speaking naturally first and confirming required data second.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="submissionResult" class="card portal-success hidden" aria-live="polite"></section>
+  </div>
+
+  <script src="data/referenceData.js"></script>
+  <script src="data/schema.js"></script>
+  <script src="data/mockCases.js"></script>
+  <script src="data/audioService.js"></script>
+  <script src="modules/externalPortal.js"></script>
+</body>
+</html>
