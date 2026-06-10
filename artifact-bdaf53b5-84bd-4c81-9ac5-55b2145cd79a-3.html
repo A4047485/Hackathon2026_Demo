@@ -1,0 +1,483 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+							</style>
+                        </head>
+                        <body>
+                            <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Post-Marketing AE Intake (MI)</title>
+
+  <style>
+    /* Astellas palette tokens (replace HEX with official brand guideline values) */
+    :root{
+      /* Primary palette [5] */
+      --astellas-red: #REPLACE_WITH_OFFICIAL_RED;
+      --astellas-dark-red: #REPLACE_WITH_OFFICIAL_DARK_RED;
+      --astellas-gray: #REPLACE_WITH_OFFICIAL_GRAY;
+      --astellas-light-gray: #REPLACE_WITH_OFFICIAL_LIGHT_GRAY;
+
+      /* Secondary palette (use sparingly) [5] */
+      --astellas-yellow: #REPLACE_WITH_OFFICIAL_YELLOW;
+      --astellas-green: #REPLACE_WITH_OFFICIAL_GREEN;
+      --astellas-blue: #REPLACE_WITH_OFFICIAL_BLUE;
+      --astellas-purple: #REPLACE_WITH_OFFICIAL_PURPLE;
+
+      /* UI neutrals (can be mapped to official neutrals if provided) */
+      --text: #111;
+      --muted: #444;
+      --border: color-mix(in srgb, var(--astellas-gray) 35%, white);
+      --surface: white;
+      --surface-2: color-mix(in srgb, var(--astellas-light-gray) 65%, white);
+
+      /* Status */
+      --error: var(--astellas-dark-red);
+
+      /* Focus ring (use official blue if available; else leave as secondary blue) */
+      --focus: var(--astellas-blue);
+      --focus-ring: color-mix(in srgb, var(--focus) 35%, white);
+    }
+
+    body {
+      font-family: system-ui, Arial, sans-serif;
+      margin: 24px;
+      color: var(--text);
+      background: color-mix(in srgb, var(--astellas-light-gray) 25%, white);
+    }
+
+    .container { max-width: 980px; margin: 0 auto; }
+
+    h1 { color: var(--astellas-dark-red); margin: 0 0 12px; }
+
+    fieldset {
+      border: 1px solid var(--border);
+      padding: 16px;
+      margin: 16px 0;
+      border-radius: 10px;
+      background: var(--surface);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.03);
+    }
+
+    legend {
+      font-weight: 750;
+      padding: 0 6px;
+      color: var(--astellas-dark-red);
+    }
+
+    label { display: block; margin: 10px 0 4px; font-weight: 650; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    textarea { min-height: 90px; }
+
+    input:focus, select:focus, textarea:focus{
+      outline: 3px solid var(--focus-ring);
+      border-color: var(--focus);
+    }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .hint { font-size: 0.92rem; color: var(--muted); margin-top: 4px; }
+    .small { font-size: 0.9rem; color: color-mix(in srgb, var(--astellas-gray) 85%, black); }
+
+    .pill {
+      display:inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-left: 8px;
+      font-size: 0.85rem;
+      color: color-mix(in srgb, var(--astellas-gray) 80%, black);
+    }
+
+    .hidden { display: none; }
+
+    .required::after { content:" *"; color: var(--error); }
+
+    .error { color: var(--error); font-weight: 750; margin-top: 8px; }
+
+    .actions { display:flex; gap: 12px; align-items:center; margin-top: 18px; flex-wrap: wrap; }
+
+    button {
+      padding: 10px 14px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 750;
+    }
+
+    .primary {
+      background: var(--astellas-red);
+      color: #fff;
+    }
+    .primary:hover { background: var(--astellas-dark-red); }
+
+    .secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .secondary:hover { background: color-mix(in srgb, var(--surface-2) 70%, white); }
+
+    a { color: var(--astellas-blue); }
+
+    .checkboxline { display:flex; gap:10px; align-items:flex-start; margin-top: 10px; }
+    .checkboxline input { width:auto; margin-top: 3px; accent-color: var(--astellas-red); }
+
+    /* Optional: subtle left bar accent on fieldsets */
+    fieldset { border-left: 6px solid color-mix(in srgb, var(--astellas-red) 65%, white); }
+  </style>
+</head>
+
+<body>
+<div class="container">
+  <h1>Post‑Marketing Adverse Event Intake (Medical Information)</h1>
+
+  <fieldset>
+    <legend>Disclaimer</legend>
+    <p class="small">
+      The following information is being provided based upon your specific request.
+      Please note that this product may or may not be approved for use within your country and this information is being provided for educational purposes only.
+      This document may not contain all of the information needed to use this product safely and effectively.
+      Please be sure to review the full prescribing information (Summary of Product Characteristics [SmPC/SPC], Prescribing Information [PI]) for this product.
+    </p>
+    <p class="small">
+      If you report a side effect or other safety concern, we may need to collect additional details for follow‑up and share it with our Safety/Pharmacovigilance department and, where required, health authorities. Please do not include unnecessary personal information.
+    </p>
+  </fieldset>
+
+  <form id="aeForm" novalidate>
+    <fieldset>
+      <legend>1) Country & reporter type (start here)</legend>
+
+      <div class="row">
+        <div>
+          <label class="required" for="reporterCountry">Reporter country</label>
+          <input id="reporterCountry" name="reporterCountry" required placeholder="e.g., United Kingdom" />
+        </div>
+        <div>
+          <label for="patientCountry">Patient country (if different)</label>
+          <input id="patientCountry" name="patientCountry" placeholder="e.g., Ireland" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label class="required" for="reporterType">Reporter type</label>
+          <select id="reporterType" name="reporterType" required>
+            <option value="">Select…</option>
+            <option value="hcp">Healthcare professional (HCP)</option>
+            <option value="patient">Patient</option>
+            <option value="carer">Carer/Caregiver</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="contactConsent">Permission to contact for follow‑up?</label>
+          <select id="contactConsent" name="contactConsent">
+            <option value="">Select…</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+          <div class="hint">If minimum criteria are incomplete, follow‑up is usually needed.</div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2) ICH minimum case criteria <span class="pill">Required</span></legend>
+
+      <div class="row">
+        <div>
+          <label class="required" for="patientId">Identifiable patient (initials or ID)</label>
+          <input id="patientId" name="patientId" required placeholder="e.g., AB / Patient-123" />
+        </div>
+        <div>
+          <label class="required" for="patientAgeOrDob">Patient age or date of birth</label>
+          <input id="patientAgeOrDob" name="patientAgeOrDob" required placeholder="e.g., 54 years / 1970-02-14" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label class="required" for="patientSex">Patient sex</label>
+          <select id="patientSex" name="patientSex" required>
+            <option value="">Select…</option>
+            <option value="female">Female</option>
+            <option value="male">Male</option>
+            <option value="intersex">Intersex</option>
+            <option value="unknown">Unknown</option>
+          </select>
+        </div>
+        <div>
+          <label class="required" for="reporterName">Identifiable reporter (name or initials)</label>
+          <input id="reporterName" name="reporterName" required placeholder="e.g., Dr Smith / JS" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label class="required" for="reporterContact">Reporter contact method (email or phone)</label>
+          <input id="reporterContact" name="reporterContact" required placeholder="e.g., name@domain.com / +44…" />
+        </div>
+        <div>
+          <label class="required" for="suspectProduct">Suspect product</label>
+          <input id="suspectProduct" name="suspectProduct" required placeholder="Product name" />
+        </div>
+      </div>
+
+      <label class="required" for="aeDescription">Adverse event (what happened?)</label>
+      <textarea id="aeDescription" name="aeDescription" required placeholder="Describe the event in the reporter’s words"></textarea>
+
+      <div class="row">
+        <div>
+          <label for="aeOnsetDate">Event onset date (if known)</label>
+          <input id="aeOnsetDate" name="aeOnsetDate" type="date" />
+        </div>
+        <div>
+          <label for="aeOngoing">Is the event ongoing?</label>
+          <select id="aeOngoing" name="aeOngoing">
+            <option value="">Select…</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+            <option value="unknown">Unknown</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset id="hcpSection" class="hidden">
+      <legend>3) HCP details (expanded clinical capture)</legend>
+
+      <div class="row">
+        <div>
+          <label for="hcpOrg">Organization / site</label>
+          <input id="hcpOrg" name="hcpOrg" placeholder="Hospital/clinic/pharmacy" />
+        </div>
+        <div>
+          <label for="hcpSpecialty">Specialty</label>
+          <input id="hcpSpecialty" name="hcpSpecialty" placeholder="e.g., OB/GYN" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="serious">Serious?</label>
+          <select id="serious" name="serious">
+            <option value="">Select…</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+            <option value="unknown">Unknown</option>
+          </select>
+        </div>
+        <div>
+          <label for="severity">Severity</label>
+          <select id="severity" name="severity">
+            <option value="">Select…</option>
+            <option value="mild">Mild</option>
+            <option value="moderate">Moderate</option>
+            <option value="severe">Severe</option>
+            <option value="unknown">Unknown</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="seriousCriteriaWrap" class="hidden">
+        <label>If serious, seriousness criteria (check all that apply)</label>
+        <div class="checkboxline"><input type="checkbox" name="seriousCriteria" value="death" /> <div>Death</div></div>
+        <div class="checkboxline"><input type="checkbox" name="seriousCriteria" value="lifeThreatening" /> <div>Life‑threatening</div></div>
+        <div class="checkboxline"><input type="checkbox" name="seriousCriteria" value="hospitalization" /> <div>Hospitalization or prolongation</div></div>
+        <div class="checkboxline"><input type="checkbox" name="seriousCriteria" value="disability" /> <div>Disability/incapacity</div></div>
+        <div class="checkboxline"><input type="checkbox" name="seriousCriteria" value="congenital" /> <div>Congenital anomaly/birth defect</div></div>
+        <div class="checkboxline"><input type="checkbox" name="seriousCriteria" value="importantMedicalEvent" /> <div>Other medically important event</div></div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="outcome">Outcome</label>
+          <select id="outcome" name="outcome">
+            <option value="">Select…</option>
+            <option value="recovered">Recovered</option>
+            <option value="recovering">Recovering</option>
+            <option value="notRecovered">Not recovered</option>
+            <option value="recoveredWithSequelae">Recovered with sequelae</option>
+            <option value="fatal">Fatal</option>
+            <option value="unknown">Unknown</option>
+          </select>
+        </div>
+        <div>
+          <label for="causality">Reporter causality (HCP assessment)</label>
+          <select id="causality" name="causality">
+            <option value="">Select…</option>
+            <option value="notRelated">Not related</option>
+            <option value="possible">Possible</option>
+            <option value="probable">Probable</option>
+            <option value="definite">Definite</option>
+            <option value="unknown">Unknown</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="productDetailsHcp">Suspect product details (dose/route/frequency/start/stop/lot)</label>
+      <textarea id="productDetailsHcp" name="productDetailsHcp"
+        placeholder="Dose, route, frequency, start date, stop date, lot/batch (if available), action taken (stopped/interrupted/etc.)"></textarea>
+
+      <label for="conmedsHcp">Concomitant meds / relevant history</label>
+      <textarea id="conmedsHcp" name="conmedsHcp" placeholder="List other meds + relevant history/risk factors"></textarea>
+
+      <label for="testsHcp">Relevant tests/labs/imaging & treatment for event</label>
+      <textarea id="testsHcp" name="testsHcp" placeholder="Key findings, management, treatment, etc."></textarea>
+    </fieldset>
+
+    <fieldset id="patientCarerSection" class="hidden">
+      <legend>3) Patient/Carer details (simplified)</legend>
+
+      <label for="impact">Did it lead to emergency care or hospital stay?</label>
+      <select id="impact" name="impact">
+        <option value="">Select…</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+        <option value="unknown">Unknown</option>
+      </select>
+
+      <label for="howTaking">How are you taking the product? (if known)</label>
+      <input id="howTaking" name="howTaking" placeholder="e.g., tablet once daily / injection" />
+
+      <label for="otherMedsSimple">Other medicines (optional)</label>
+      <textarea id="otherMedsSimple" name="otherMedsSimple" placeholder="List any other medicines, OTCs, or supplements (if known)"></textarea>
+    </fieldset>
+
+    <div id="formError" class="error hidden"></div>
+
+    <div class="actions">
+      <button class="primary" type="submit">Submit</button>
+      <button class="secondary" type="button" id="resetBtn">Reset</button>
+      <span class="small" id="validityNote"></span>
+    </div>
+  </form>
+</div>
+
+<script>
+  const reporterType = document.getElementById('reporterType');
+  const hcpSection = document.getElementById('hcpSection');
+  const patientCarerSection = document.getElementById('patientCarerSection');
+
+  const serious = document.getElementById('serious');
+  const seriousCriteriaWrap = document.getElementById('seriousCriteriaWrap');
+
+  const form = document.getElementById('aeForm');
+  const formError = document.getElementById('formError');
+  const resetBtn = document.getElementById('resetBtn');
+  const validityNote = document.getElementById('validityNote');
+
+  function toggleReporterSections() {
+    const t = reporterType.value;
+    hcpSection.classList.toggle('hidden', t !== 'hcp');
+    patientCarerSection.classList.toggle('hidden', !(t === 'patient' || t === 'carer'));
+
+    if (t !== 'hcp') {
+      serious.value = "";
+      seriousCriteriaWrap.classList.add('hidden');
+      document.querySelectorAll('input[name="seriousCriteria"]').forEach(cb => cb.checked = false);
+    }
+  }
+
+  function toggleSeriousCriteria() {
+    seriousCriteriaWrap.classList.toggle('hidden', serious.value !== 'yes');
+  }
+
+  reporterType.addEventListener('change', toggleReporterSections);
+  serious.addEventListener('change', toggleSeriousCriteria);
+
+  function checkIchMinimumCriteria() {
+    const requiredIds = [
+      'reporterCountry',
+      'reporterType',
+      'patientId',
+      'patientAgeOrDob',
+      'patientSex',
+      'reporterName',
+      'reporterContact',
+      'suspectProduct',
+      'aeDescription'
+    ];
+    const missing = requiredIds.filter(id => {
+      const el = document.getElementById(id);
+      return !el || !String(el.value || '').trim();
+    });
+    return missing;
+  }
+
+  form.addEventListener('input', () => {
+    const missing = checkIchMinimumCriteria();
+    validityNote.textContent = missing.length === 0
+      ? "ICH minimum criteria captured."
+      : `Missing ICH minimum fields: ${missing.length}`;
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    formError.classList.add('hidden');
+    formError.textContent = "";
+
+    const missing = checkIchMinimumCriteria();
+    if (missing.length > 0) {
+      formError.textContent =
+        "Cannot submit: ICH minimum case criteria not met. Please complete the required fields.";
+      formError.classList.remove('hidden');
+      document.getElementById(missing[0]).focus();
+      return;
+    }
+
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.seriousCriteria = Array.from(document.querySelectorAll('input[name="seriousCriteria"]:checked'))
+      .map(cb => cb.value);
+
+    console.log("SUBMIT PAYLOAD:", data);
+    alert("Submitted (demo). See console for payload.");
+    form.reset();
+    toggleReporterSections();
+    toggleSeriousCriteria();
+    validityNote.textContent = "";
+  });
+
+  resetBtn.addEventListener('click', () => {
+    form.reset();
+    toggleReporterSections();
+    toggleSeriousCriteria();
+    formError.classList.add('hidden');
+    validityNote.textContent = "";
+  });
+
+  toggleReporterSections();
+  toggleSeriousCriteria();
+</script>
+</body>
+</html>
+
+							<script>
+                            	
+							</script>
+                        </body>
+                        </html>
+                    
