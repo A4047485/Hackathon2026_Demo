@@ -38,7 +38,20 @@
         <a class="ghost-btn link-btn portal-link-btn" href="index.html">Open StellaSignal</a>
       </div>
     </header>
-
+    <section class="portal-ribbon" aria-label="Reporter support promise">
+      <div class="portal-ribbon-item">
+        <strong>Patient-first experience</strong>
+        <span>Clear prompts and guided completion for mandatory criteria</span>
+      </div>
+      <div class="portal-ribbon-item">
+        <strong>Standardized intake</strong>
+        <span>Every channel feeds the same downstream safety workflow</span>
+      </div>
+      <div class="portal-ribbon-item">
+        <strong>Operational visibility</strong>
+        <span>Cases can be monitored, trended, and escalated in one dashboard</span>
+      </div>
+    </section>
     <section class="portal-hero" aria-label="How to report a side effect">
       <div class="portal-hero-feature">
         <div class="portal-hero-copy-block">
@@ -68,20 +81,7 @@
       </div>
     </section>
 
-    <section class="portal-ribbon" aria-label="Reporter support promise">
-      <div class="portal-ribbon-item">
-        <strong>Patient-first experience</strong>
-        <span>Clear prompts and guided completion for mandatory criteria</span>
-      </div>
-      <div class="portal-ribbon-item">
-        <strong>Standardized intake</strong>
-        <span>Every channel feeds the same downstream safety workflow</span>
-      </div>
-      <div class="portal-ribbon-item">
-        <strong>Operational visibility</strong>
-        <span>Cases can be monitored, trended, and escalated in one dashboard</span>
-      </div>
-    </section>
+
 
     <section class="card portal-card">
       <div class="card-header">
@@ -127,28 +127,47 @@
             <span id="chatbotBadge" class="status-badge warn">ICH incomplete</span>
           </div>
           <div class="chatbot-layout">
-            <div class="chatbot-window">
-              <div class="chatbot-window-header">
-                <div>
-                  <p class="eyebrow">Conversation assistant</p>
-                  <h4>Tell us what happened in a natural conversation</h4>
+            <div class="chatbot-main-column">
+              <div class="chatbot-window">
+                <div class="chatbot-window-header">
+                  <div>
+                    <p class="eyebrow">Conversation assistant</p>
+                    <h4>Tell us what happened in a natural conversation</h4>
+                  </div>
+                  <span class="portal-meta-pill chatbot-meta-pill">Guided intake</span>
                 </div>
-                <span class="portal-meta-pill chatbot-meta-pill">Guided intake</span>
+                <div id="chatbotMessages" class="chatbot-messages"></div>
+                <form id="chatbotStepForm" class="chatbot-step-form" novalidate>
+                  <div class="chatbot-composer-meta">
+                    <label id="chatbotPromptLabel" class="chatbot-current-question" for="chatbotAnswerField"></label>
+                    <p class="helper-copy chatbot-composer-hint">
+                      Answer in your own words or choose the best option below.
+                    </p>
+                  </div>
+                  <div id="chatbotInlineError" class="inline-error hidden"></div>
+                  <div class="chatbot-composer-row">
+                    <div id="chatbotInputHost" class="chatbot-input-host"></div>
+                    <button type="submit" class="primary-btn chatbot-send-btn">Send</button>
+                  </div>
+                </form>
               </div>
-              <div id="chatbotMessages" class="chatbot-messages"></div>
-              <form id="chatbotStepForm" class="chatbot-step-form" novalidate>
-                <div class="chatbot-composer-meta">
-                  <label id="chatbotPromptLabel" class="chatbot-current-question" for="chatbotAnswerField"></label>
-                  <p class="helper-copy chatbot-composer-hint">
-                    Answer in your own words or choose the best option below.
-                  </p>
+              <div class="card inset-card chatbot-summary-card">
+                <div class="card-header compact">
+                  <div>
+                    <p class="eyebrow">Chatbot summary</p>
+                    <h3>Response details</h3>
+                    <p class="helper-copy">
+                      Review the structured details captured from the conversation before submitting the chatbot report.
+                    </p>
+                  </div>
                 </div>
-                <div id="chatbotInlineError" class="inline-error hidden"></div>
-                <div class="chatbot-composer-row">
-                  <div id="chatbotInputHost" class="chatbot-input-host"></div>
-                  <button type="submit" class="primary-btn chatbot-send-btn">Send</button>
+                <div id="chatbotSummary" class="detail-panel compact-panel"></div>
+                <div id="chatbotSubmitError" class="inline-error hidden"></div>
+                <div class="button-row">
+                  <button id="chatbotSubmitBtn" type="button" class="primary-btn">Submit chatbot report</button>
+                  <button id="chatbotRestartBtn" type="button" class="secondary-btn">Restart chat</button>
                 </div>
-              </form>
+              </div>
             </div>
             <aside class="chatbot-sidecard">
               <div class="support-note">
@@ -171,12 +190,6 @@
                   </div>
                 </div>
                 <div id="chatbotChecklist" class="checklist-panel"></div>
-                <div id="chatbotSummary" class="detail-panel compact-panel"></div>
-                <div id="chatbotSubmitError" class="inline-error hidden"></div>
-                <div class="button-row">
-                  <button id="chatbotSubmitBtn" type="button" class="primary-btn">Submit chatbot report</button>
-                  <button id="chatbotRestartBtn" type="button" class="secondary-btn">Restart chat</button>
-                </div>
               </div>
             </aside>
           </div>
