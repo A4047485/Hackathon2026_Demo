@@ -38,7 +38,20 @@
         <a class="ghost-btn link-btn portal-link-btn" href="index.html">Open StellaSignal</a>
       </div>
     </header>
-
+    <section class="portal-ribbon" aria-label="Reporter support promise">
+      <div class="portal-ribbon-item">
+        <strong>Patient-first experience</strong>
+        <span>Clear prompts and guided completion for mandatory criteria</span>
+      </div>
+      <div class="portal-ribbon-item">
+        <strong>Standardized intake</strong>
+        <span>Every channel feeds the same downstream safety workflow</span>
+      </div>
+      <div class="portal-ribbon-item">
+        <strong>Operational visibility</strong>
+        <span>Cases can be monitored, trended, and escalated in one dashboard</span>
+      </div>
+    </section>
     <section class="portal-hero" aria-label="How to report a side effect">
       <div class="portal-hero-feature">
         <div class="portal-hero-copy-block">
@@ -68,20 +81,7 @@
       </div>
     </section>
 
-    <section class="portal-ribbon" aria-label="Reporter support promise">
-      <div class="portal-ribbon-item">
-        <strong>Patient-first experience</strong>
-        <span>Clear prompts and guided completion for mandatory criteria</span>
-      </div>
-      <div class="portal-ribbon-item">
-        <strong>Standardized intake</strong>
-        <span>Every channel feeds the same downstream safety workflow</span>
-      </div>
-      <div class="portal-ribbon-item">
-        <strong>Operational visibility</strong>
-        <span>Cases can be monitored, trended, and escalated in one dashboard</span>
-      </div>
-    </section>
+
 
     <section class="card portal-card">
       <div class="card-header">
@@ -126,24 +126,67 @@
             </div>
             <span id="chatbotBadge" class="status-badge warn">ICH incomplete</span>
           </div>
+          <div class="form-consent-block">
+            <label class="consent-check" for="chatbotPrivacyConsent">
+              <input id="chatbotPrivacyConsent" type="checkbox" />
+              <span class="consent-copy">
+                Please only proceed if you agree to the
+                <a href="https://www.astellas.com/en/about/privacy-center/privacy-policy.en-is-pv-and-med-info" target="_blank" rel="noopener noreferrer">Astellas Privacy Notice here</a>
+              </span>
+            </label>
+            <p class="consent-helper">Please agree before starting the chatbot intake.</p>
+          </div>
           <div class="chatbot-layout">
-            <div class="chatbot-window">
-              <div id="chatbotMessages" class="chatbot-messages"></div>
-              <form id="chatbotStepForm" class="chatbot-step-form" novalidate>
-                <label id="chatbotPromptLabel" for="chatbotAnswerField"></label>
-                <div id="chatbotInputHost"></div>
-                <div id="chatbotInlineError" class="inline-error hidden"></div>
-                <div class="button-row single-action">
-                  <button type="submit" class="primary-btn">Save answer & continue</button>
+            <div class="chatbot-main-column">
+              <div class="chatbot-window">
+                <div class="chatbot-window-header">
+                  <div>
+                    <p class="eyebrow">Conversation assistant</p>
+                    <h4>Tell us what happened in a natural conversation</h4>
+                  </div>
+                  <span class="portal-meta-pill chatbot-meta-pill">Guided intake</span>
                 </div>
-              </form>
+                <div id="chatbotMessages" class="chatbot-messages"></div>
+                <form id="chatbotStepForm" class="chatbot-step-form" novalidate>
+                  <fieldset id="chatbotStepGate" class="form-gate" disabled>
+                  <div class="chatbot-composer-meta">
+                    <label id="chatbotPromptLabel" class="chatbot-current-question" for="chatbotAnswerField"></label>
+                    <p class="helper-copy chatbot-composer-hint">
+                      Answer in your own words or choose the best option below.
+                    </p>
+                  </div>
+                  <div id="chatbotInlineError" class="inline-error hidden"></div>
+                  <div class="chatbot-composer-row">
+                    <div id="chatbotInputHost" class="chatbot-input-host"></div>
+                    <button type="submit" class="primary-btn chatbot-send-btn">Send</button>
+                  </div>
+                  </fieldset>
+                </form>
+              </div>
+              <div class="card inset-card chatbot-summary-card">
+                <div class="card-header compact">
+                  <div>
+                    <p class="eyebrow">Chatbot summary</p>
+                    <h3>Response details</h3>
+                    <p class="helper-copy">
+                      Review the structured details captured from the conversation before submitting the chatbot report.
+                    </p>
+                  </div>
+                </div>
+                <div id="chatbotSummary" class="detail-panel compact-panel"></div>
+                <div id="chatbotSubmitError" class="inline-error hidden"></div>
+                <div class="button-row">
+                  <button id="chatbotSubmitBtn" type="button" class="primary-btn">Submit chatbot report</button>
+                  <button id="chatbotRestartBtn" type="button" class="secondary-btn">Restart chat</button>
+                </div>
+              </div>
             </div>
             <aside class="chatbot-sidecard">
               <div class="support-note">
                 <strong>How this works</strong>
                 <p>
-                  The bot progressively gathers the same structured data fields required by StellaSignal so
-                  downstream case handling remains standardized.
+                  The assistant asks one question at a time, confirms your answers in the chat, and still
+                  captures the structured safety fields StellaSignal needs for downstream review.
                 </p>
               </div>
               <div class="card inset-card">
@@ -159,12 +202,6 @@
                   </div>
                 </div>
                 <div id="chatbotChecklist" class="checklist-panel"></div>
-                <div id="chatbotSummary" class="detail-panel compact-panel"></div>
-                <div id="chatbotSubmitError" class="inline-error hidden"></div>
-                <div class="button-row">
-                  <button id="chatbotSubmitBtn" type="button" class="primary-btn">Submit chatbot report</button>
-                  <button id="chatbotRestartBtn" type="button" class="secondary-btn">Restart chat</button>
-                </div>
               </div>
             </aside>
           </div>
@@ -184,6 +221,17 @@
           </div>
           <div class="content-grid two-col portal-form-grid">
             <form id="externalWebform" novalidate>
+              <div class="form-consent-block">
+                <label class="consent-check" for="webformPrivacyConsent">
+                  <input id="webformPrivacyConsent" type="checkbox" />
+                  <span class="consent-copy">
+                    Please only proceed if you agree to the
+                    <a href="https://www.astellas.com/en/about/privacy-center/privacy-policy.en-is-pv-and-med-info" target="_blank" rel="noopener noreferrer">Astellas Privacy Notice here</a>
+                  </span>
+                </label>
+                <p class="consent-helper">You must agree before completing the public webform.</p>
+              </div>
+              <fieldset id="externalWebformGate" class="form-gate" disabled>
               <fieldset>
                 <legend>Who is reporting?</legend>
                 <div class="form-grid two-col">
@@ -326,6 +374,7 @@
                 <button type="submit" class="primary-btn">Submit webform report</button>
                 <button type="button" class="secondary-btn" id="webformResetBtn">Clear form</button>
               </div>
+              </fieldset>
             </form>
 
             <aside class="card sticky-card inset-card">
@@ -366,6 +415,17 @@
           </div>
           <div class="content-grid two-col portal-form-grid">
             <form id="voiceForm" novalidate>
+              <div class="form-consent-block">
+                <label class="consent-check" for="voicePrivacyConsent">
+                  <input id="voicePrivacyConsent" type="checkbox" />
+                  <span class="consent-copy">
+                    Please only proceed if you agree to the
+                    <a href="https://www.astellas.com/en/about/privacy-center/privacy-policy.en-is-pv-and-med-info" target="_blank" rel="noopener noreferrer">Astellas Privacy Notice here</a>
+                  </span>
+                </label>
+                <p class="consent-helper">You must agree before completing the voice submission form.</p>
+              </div>
+              <fieldset id="voiceFormGate" class="form-gate" disabled>
               <fieldset>
                 <legend>Voice note capture</legend>
                 <p class="helper-copy">
@@ -522,6 +582,7 @@
                 <button type="submit" class="primary-btn">Submit voice report</button>
                 <button type="button" class="secondary-btn" id="voiceResetBtn">Clear submission</button>
               </div>
+              </fieldset>
             </form>
 
             <aside class="card sticky-card inset-card">
