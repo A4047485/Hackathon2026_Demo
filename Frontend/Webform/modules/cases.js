@@ -14,6 +14,38 @@
     return "low";
   }
 
+  function formatDateTime(value) {
+    if (!value) return "Not available";
+
+    var date = new Date(value);
+    if (Number.isNaN(date.getTime())) {
+      return "Not available";
+    }
+
+    return date.toLocaleString();
+  }
+
+  function renderStatusHistory(caseRecord) {
+    var history = Array.isArray(caseRecord.statusHistory) ? caseRecord.statusHistory : [];
+
+    if (!history.length) {
+      return "<p class=\"empty-state\">No status history captured.</p>";
+    }
+
+    return "<div class=\"detail-grid\">" + history.map(function (entry, index) {
+      var note = entry.note ? entry.note : "No note recorded";
+      var actor = entry.changedByRole ? entry.changedByRole : "system";
+
+      return "<div class=\"detail-field\">" +
+        "<span>Status change " + escapeHtml(String(index + 1)) + "</span>" +
+        "<strong>" + escapeHtml(entry.status || "Unknown") + "</strong>" +
+        "<div>" + escapeHtml(formatDateTime(entry.changedAt)) + "</div>" +
+        "<div>Changed by: " + escapeHtml(actor) + "</div>" +
+        "<div>" + escapeHtml(note) + "</div>" +
+      "</div>";
+    }).join("") + "</div>";
+  }
+
   function renderCaseDetail(caseRecord) {
     var panel = document.getElementById("caseDetailPanel");
 
@@ -26,7 +58,8 @@
       "<div class=\"detail-section\">" +
         "<div class=\"detail-grid\">" +
           renderField("Case ID", caseRecord.caseId) +
-          renderField("Reported at", new Date(caseRecord.reportedAt).toLocaleString()) +
+          renderField("Intake date/time", formatDateTime(caseRecord.reportedAt)) +
+          renderField("Closed date/time", formatDateTime(caseRecord.closedAt)) +
           renderField("Channel", caseRecord.sourceChannel) +
           renderField("Intake experience", caseRecord.intakeExperience || "Internal intake") +
           renderField("Reporter type", caseRecord.reporterType) +
@@ -59,6 +92,10 @@
         "<p><strong>Follow-up needed:</strong> " + (caseRecord.followUpNeeded ? "Yes" : "No") + "</p>" +
         "<p><strong>Notes:</strong> " + escapeHtml(caseRecord.followUpNotes || "No follow-up notes captured.") + "</p>" +
       "</div>" +
+      "<div class=\"detail-section\">" +
+        "<strong>Status history</strong>" +
+        renderStatusHistory(caseRecord) +
+      "</div>" +
       ((caseRecord.chatbotTranscript || caseRecord.voiceTranscript) ?
         ("<div class=\"detail-section\">" +
           "<strong>External intake evidence</strong>" +
@@ -87,7 +124,7 @@
     });
 
     if (!cases.length) {
-      tbody.innerHTML = "<tr><td colspan=\"8\" class=\"empty-state\">No cases match the selected filters.</td></tr>";
+      tbody.innerHTML = "<tr><td colspan=\"9\" class=\"empty-state\">No cases match the selected filters.</td></tr>";
       renderCaseDetail(null);
       return;
     }
@@ -96,6 +133,7 @@
       var selectedClass = app.getSelectedCaseId() === item.caseId ? "selected" : "";
       return "<tr class=\"" + selectedClass + "\" data-case-id=\"" + item.caseId + "\">" +
         "<td><strong>" + escapeHtml(item.caseId) + "</strong></td>" +
+        "<td>" + escapeHtml(formatDateTime(item.reportedAt)) + "</td>" +
         "<td>" + escapeHtml(item.sourceChannel) + "</td>" +
         "<td>" + escapeHtml(item.suspectProduct) + "</td>" +
         "<td>" + escapeHtml(item.reporterName) + "</td>" +

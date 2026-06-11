@@ -4,8 +4,12 @@
     var selectedCaseId = null;
     var cases = loadCases();
 
+    function normalizeCase(record) {
+      return window.AppSchema.enrichCaseRecord(record);
+    }
+
     function loadCases() {
-      return window.AppSchema.getStoredCases(window.MockCases);
+      return window.AppSchema.getStoredCases(window.MockCases).map(normalizeCase);
     }
 
     function persist() {
@@ -25,15 +29,37 @@
         });
       },
       addCase: function (record) {
-        cases.push(record);
+        var normalizedRecord = normalizeCase(record);
+        cases.push(normalizedRecord);
         persist();
-        selectedCaseId = record.caseId;
+        selectedCaseId = normalizedRecord.caseId;
         emit("cases:updated");
         emit("case:selected");
         updateCaseCountChip(this.getCases().length);
       },
+      updateCase: function (caseId, updates, metadata) {
+        var currentRecord = cases.find(function (item) {
+          return item.caseId === caseId;
+        });
+
+        if (!currentRecord) {
+          return null;
+        }
+
+        var nextRecord = window.AppSchema.updateCaseRecord(currentRecord, updates || {}, metadata || {});
+
+        cases = cases.map(function (item) {
+          return item.caseId === caseId ? nextRecord : item;
+        });
+
+        persist();
+        selectedCaseId = nextRecord.caseId;
+        emit("cases:updated");
+        emit("case:selected");
+        return nextRecord;
+      },
       resetCases: function () {
-        cases = window.MockCases.slice();
+        cases = window.MockCases.map(normalizeCase);
         persist();
         selectedCaseId = cases.length ? cases[0].caseId : null;
         emit("cases:updated");
@@ -54,7 +80,8 @@
         return selectedCaseId;
       },
       getCaseById: function (caseId) {
-        return this.getCases().find(function (item) { return item.caseId === caseId; }) || null;
+        var record = this.getCases().find(function (item) { return item.caseId === caseId; }) || null;
+        return record ? normalizeCase(record) : null;
       },
       navigate: function (viewId) {
         showView(viewId);
