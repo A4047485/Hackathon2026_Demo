@@ -8,7 +8,8 @@
     "France",
     "Canada",
     "Singapore",
-    "India"
+    "India",
+    "Japan"
   ];
 
   var PRODUCTS = (window.ReferenceData && Array.isArray(window.ReferenceData.PRODUCT_OPTIONS) && window.ReferenceData.PRODUCT_OPTIONS.length)
