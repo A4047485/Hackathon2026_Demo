@@ -126,6 +126,16 @@
             </div>
             <span id="chatbotBadge" class="status-badge warn">ICH incomplete</span>
           </div>
+          <div class="form-consent-block">
+            <label class="consent-check" for="chatbotPrivacyConsent">
+              <input id="chatbotPrivacyConsent" type="checkbox" />
+              <span class="consent-copy">
+                Please only proceed if you agree to the
+                <a href="https://www.astellas.com/en/about/privacy-center/privacy-policy.en-is-pv-and-med-info" target="_blank" rel="noopener noreferrer">Astellas Privacy Notice here</a>
+              </span>
+            </label>
+            <p class="consent-helper">Please agree before starting the chatbot intake.</p>
+          </div>
           <div class="chatbot-layout">
             <div class="chatbot-main-column">
               <div class="chatbot-window">
@@ -138,6 +148,7 @@
                 </div>
                 <div id="chatbotMessages" class="chatbot-messages"></div>
                 <form id="chatbotStepForm" class="chatbot-step-form" novalidate>
+                  <fieldset id="chatbotStepGate" class="form-gate" disabled>
                   <div class="chatbot-composer-meta">
                     <label id="chatbotPromptLabel" class="chatbot-current-question" for="chatbotAnswerField"></label>
                     <p class="helper-copy chatbot-composer-hint">
@@ -149,6 +160,7 @@
                     <div id="chatbotInputHost" class="chatbot-input-host"></div>
                     <button type="submit" class="primary-btn chatbot-send-btn">Send</button>
                   </div>
+                  </fieldset>
                 </form>
               </div>
               <div class="card inset-card chatbot-summary-card">
@@ -209,6 +221,17 @@
           </div>
           <div class="content-grid two-col portal-form-grid">
             <form id="externalWebform" novalidate>
+              <div class="form-consent-block">
+                <label class="consent-check" for="webformPrivacyConsent">
+                  <input id="webformPrivacyConsent" type="checkbox" />
+                  <span class="consent-copy">
+                    Please only proceed if you agree to the
+                    <a href="https://www.astellas.com/en/about/privacy-center/privacy-policy.en-is-pv-and-med-info" target="_blank" rel="noopener noreferrer">Astellas Privacy Notice here</a>
+                  </span>
+                </label>
+                <p class="consent-helper">You must agree before completing the public webform.</p>
+              </div>
+              <fieldset id="externalWebformGate" class="form-gate" disabled>
               <fieldset>
                 <legend>Who is reporting?</legend>
                 <div class="form-grid two-col">
@@ -351,6 +374,7 @@
                 <button type="submit" class="primary-btn">Submit webform report</button>
                 <button type="button" class="secondary-btn" id="webformResetBtn">Clear form</button>
               </div>
+              </fieldset>
             </form>
 
             <aside class="card sticky-card inset-card">
@@ -391,6 +415,17 @@
           </div>
           <div class="content-grid two-col portal-form-grid">
             <form id="voiceForm" novalidate>
+              <div class="form-consent-block">
+                <label class="consent-check" for="voicePrivacyConsent">
+                  <input id="voicePrivacyConsent" type="checkbox" />
+                  <span class="consent-copy">
+                    Please only proceed if you agree to the
+                    <a href="https://www.astellas.com/en/about/privacy-center/privacy-policy.en-is-pv-and-med-info" target="_blank" rel="noopener noreferrer">Astellas Privacy Notice here</a>
+                  </span>
+                </label>
+                <p class="consent-helper">You must agree before completing the voice submission form.</p>
+              </div>
+              <fieldset id="voiceFormGate" class="form-gate" disabled>
               <fieldset>
                 <legend>Voice note capture</legend>
                 <p class="helper-copy">
@@ -547,6 +582,7 @@
                 <button type="submit" class="primary-btn">Submit voice report</button>
                 <button type="button" class="secondary-btn" id="voiceResetBtn">Clear submission</button>
               </div>
+              </fieldset>
             </form>
 
             <aside class="card sticky-card inset-card">

@@ -118,7 +118,19 @@
               <span id="ichStatusBadge" class="status-badge warn">ICH incomplete</span>
             </div>
 
+            <div class="form-consent-block">
+              <label class="consent-check" for="intakePrivacyConsent">
+                <input id="intakePrivacyConsent" type="checkbox" />
+                <span class="consent-copy">
+                  Please only proceed if you agree to the
+                  <a href="https://www.astellas.com/en/about/privacy-center/privacy-policy.en-is-pv-and-med-info" target="_blank" rel="noopener noreferrer">Astellas Privacy Notice here</a>
+                </span>
+              </label>
+              <p class="consent-helper">You must agree before completing this intake form.</p>
+            </div>
+
             <form id="intakeForm" novalidate>
+              <fieldset id="intakeFormGate" class="form-gate" disabled>
               <fieldset>
                 <legend>Channel and reporter context</legend>
                 <div class="form-grid two-col">
@@ -289,6 +301,7 @@
                 <button type="submit" class="primary-btn">Submit to case queue</button>
                 <button type="button" class="secondary-btn" id="clearFormBtn">Clear form</button>
               </div>
+              </fieldset>
             </form>
           </section>
 

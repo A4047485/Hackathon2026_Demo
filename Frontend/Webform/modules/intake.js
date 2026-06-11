@@ -53,6 +53,29 @@
     var error = document.getElementById("intakeError");
     var clearBtn = document.getElementById("clearFormBtn");
     var reporterType = document.getElementById("reporterType");
+    var consentCheckbox = document.getElementById("intakePrivacyConsent");
+    var formGate = document.getElementById("intakeFormGate");
+
+    function hasPrivacyConsent() {
+      return !!(consentCheckbox && consentCheckbox.checked);
+    }
+
+    function syncPrivacyConsentState() {
+      var consentGranted = hasPrivacyConsent();
+
+      if (formGate) {
+        formGate.disabled = !consentGranted;
+      }
+
+      form.classList.toggle("is-locked", !consentGranted);
+
+      if (!consentGranted) {
+        error.textContent = "";
+        error.classList.add("hidden");
+      }
+
+      return consentGranted;
+    }
 
     function updateValidationState() {
       var raw = serializeForm(form);
@@ -71,11 +94,21 @@
 
     reporterType.addEventListener("change", updateValidationState);
     form.addEventListener("input", updateValidationState);
+    consentCheckbox.addEventListener("change", function () {
+      syncPrivacyConsentState();
+      updateValidationState();
+    });
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       error.classList.add("hidden");
       error.textContent = "";
+
+      if (!hasPrivacyConsent()) {
+        error.textContent = "Please agree to the Astellas Privacy Notice before completing the intake form.";
+        error.classList.remove("hidden");
+        return;
+      }
 
       var raw = serializeForm(form);
       var ageError = getAgeValidationError(raw);
@@ -104,6 +137,8 @@
       document.getElementById("caseStatus").value = "New";
       document.getElementById("contactConsent").value = "yes";
       document.getElementById("dosageForm").value = "";
+      consentCheckbox.checked = false;
+      syncPrivacyConsentState();
       updateValidationState();
       app.navigate("casesView");
     });
@@ -117,11 +152,13 @@
       document.getElementById("caseStatus").value = "New";
       document.getElementById("contactConsent").value = "yes";
       document.getElementById("dosageForm").value = "";
+      syncPrivacyConsentState();
       updateValidationState();
       error.classList.add("hidden");
     });
 
     populateManagedOptions();
+    syncPrivacyConsentState();
     updateValidationState();
   }
 

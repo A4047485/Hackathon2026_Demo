@@ -41,6 +41,55 @@ textarea {
   font: inherit;
 }
 
+.form-consent-block {
+  margin: 0 0 18px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface-soft);
+}
+
+.consent-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.consent-check input {
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  accent-color: var(--primary);
+  flex: 0 0 auto;
+}
+
+.consent-copy {
+  color: var(--text);
+}
+
+.consent-copy a {
+  color: var(--accent);
+}
+
+.consent-helper {
+  margin: 8px 0 0 30px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.form-gate {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.form-gate[disabled] {
+  opacity: 0.6;
+}
+
 .app-shell {
   display: grid;
   grid-template-columns: 320px 1fr;

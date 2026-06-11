@@ -242,6 +242,51 @@
     return result.isValid ? "" : result.errorMessage;
   }
 
+  function createPrivacyConsentGate(options) {
+    var checkbox = document.getElementById(options.checkboxId);
+    var fieldset = document.getElementById(options.fieldsetId);
+    var container = options.container || null;
+
+    function sync() {
+      var consentGranted = !!(checkbox && checkbox.checked);
+
+      if (fieldset) {
+        fieldset.disabled = !consentGranted;
+      }
+
+      if (container) {
+        container.classList.toggle("is-locked", !consentGranted);
+      }
+
+      if (consentGranted) {
+        if (typeof options.onUnlock === "function") {
+          options.onUnlock();
+        }
+      } else if (typeof options.onLock === "function") {
+        options.onLock();
+      }
+
+      return consentGranted;
+    }
+
+    if (checkbox) {
+      checkbox.addEventListener("change", sync);
+    }
+
+    return {
+      isGranted: function () {
+        return !!(checkbox && checkbox.checked);
+      },
+      sync: sync,
+      reset: function () {
+        if (checkbox) {
+          checkbox.checked = false;
+        }
+        return sync();
+      }
+    };
+  }
+
   function storeCase(record) {
     var cases = loadCases();
     cases.push(record);
@@ -320,6 +365,18 @@
     var form = document.getElementById("externalWebform");
     var error = document.getElementById("webformError");
     var resetBtn = document.getElementById("webformResetBtn");
+    var privacyGate = createPrivacyConsentGate({
+      checkboxId: "webformPrivacyConsent",
+      fieldsetId: "externalWebformGate",
+      container: form,
+      onLock: function () {
+        error.textContent = "";
+        error.classList.add("hidden");
+      },
+      onUnlock: function () {
+        updateState();
+      }
+    });
 
     function applyDefaults() {
       document.getElementById("webReporterType").value = "patient";
@@ -343,6 +400,13 @@
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       error.classList.add("hidden");
+
+      if (!privacyGate.isGranted()) {
+        error.textContent = "Please agree to the Astellas Privacy Notice before completing the public webform.";
+        error.classList.remove("hidden");
+        return;
+      }
+
       var raw = serializeForm(form);
       var ageError = getAgeValidationError(raw);
 
@@ -364,6 +428,7 @@
       storeCase(record);
       form.reset();
       applyDefaults();
+      privacyGate.reset();
       updateState();
       showSubmissionResult(record, "Public webform report submitted successfully");
     });
@@ -372,10 +437,12 @@
       form.reset();
       applyDefaults();
       error.classList.add("hidden");
+      privacyGate.sync();
       updateState();
     });
 
     applyDefaults();
+    privacyGate.reset();
     updateState();
   }
 
@@ -405,6 +472,18 @@
     var lastUploadReceipt = null;
     var lastTranscriptionResult = null;
     var recordingSupported = !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+    var privacyGate = createPrivacyConsentGate({
+      checkboxId: "voicePrivacyConsent",
+      fieldsetId: "voiceFormGate",
+      container: form,
+      onLock: function () {
+        error.textContent = "";
+        error.classList.add("hidden");
+      },
+      onUnlock: function () {
+        updateState();
+      }
+    });
 
     function revokeAudioUrl() {
       if (generatedAudioUrl) {
@@ -690,6 +769,13 @@
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       error.classList.add("hidden");
+
+      if (!privacyGate.isGranted()) {
+        error.textContent = "Please agree to the Astellas Privacy Notice before completing the voice submission form.";
+        error.classList.remove("hidden");
+        return;
+      }
+
       var initialRaw = getRaw();
       var ageError = getAgeValidationError(initialRaw);
 
@@ -718,6 +804,7 @@
         storeCase(record);
         form.reset();
         applyDefaults();
+        privacyGate.reset();
         updateState();
         showSubmissionResult(record, "Voice message report submitted successfully");
       };
@@ -741,10 +828,12 @@
       form.reset();
       applyDefaults();
       error.classList.add("hidden");
+      privacyGate.sync();
       updateState();
     });
 
     applyDefaults();
+    privacyGate.reset();
     updateState();
   }
 
@@ -773,6 +862,23 @@
     var submitError = document.getElementById("chatbotSubmitError");
     var summary = document.getElementById("chatbotSummary");
     var sendButton = stepForm.querySelector("button[type=\"submit\"]");
+    var submitButton = document.getElementById("chatbotSubmitBtn");
+    var privacyGate = createPrivacyConsentGate({
+      checkboxId: "chatbotPrivacyConsent",
+      fieldsetId: "chatbotStepGate",
+      container: stepForm,
+      onLock: function () {
+        submitButton.disabled = true;
+        inlineError.textContent = "";
+        inlineError.classList.add("hidden");
+        submitError.textContent = "";
+        submitError.classList.add("hidden");
+      },
+      onUnlock: function () {
+        submitButton.disabled = false;
+        renderState();
+      }
+    });
 
     function getStepProgressLabel() {
       if (state.stepIndex >= CHATBOT_STEPS.length) {
@@ -957,6 +1063,12 @@
       event.preventDefault();
       inlineError.classList.add("hidden");
 
+      if (!privacyGate.isGranted()) {
+        inlineError.textContent = "Please agree to the Astellas Privacy Notice before starting the chatbot intake.";
+        inlineError.classList.remove("hidden");
+        return;
+      }
+
       if (state.stepIndex >= CHATBOT_STEPS.length) {
         return;
       }
@@ -999,6 +1111,13 @@
     document.getElementById("chatbotRestartBtn").addEventListener("click", resetChat);
     document.getElementById("chatbotSubmitBtn").addEventListener("click", function () {
       submitError.classList.add("hidden");
+
+      if (!privacyGate.isGranted()) {
+        submitError.textContent = "Please agree to the Astellas Privacy Notice before starting the chatbot intake.";
+        submitError.classList.remove("hidden");
+        return;
+      }
+
       var ageError = getAgeValidationError(state.raw);
 
       if (ageError) {
@@ -1018,9 +1137,11 @@
       storeCase(record);
       showSubmissionResult(record, "Interactive chatbot report submitted successfully");
       resetChat();
+      privacyGate.reset();
     });
 
     resetChat();
+    privacyGate.reset();
   }
 
   function init() {
