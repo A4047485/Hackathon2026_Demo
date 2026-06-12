@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StellaSignal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="app-body">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-block brand-surface">
+        <div class="brand-row brand-lockup">
+          <div class="logo-symbol" aria-hidden="true">
+            <span class="logo-arm logo-arm-red logo-arm-left"></span>
+            <span class="logo-arm logo-arm-gray logo-arm-vertical"></span>
+            <span class="logo-arm logo-arm-gray logo-arm-right"></span>
+            <span class="logo-arm logo-arm-red logo-arm-center"></span>
+          </div>
+          <div>
+            <div class="brand-kicker">Pharmacovigilance Operations</div>
+            <h1 class="wordmark">
+              <span class="wordmark-stella">Stella</span><span class="wordmark-signal">Signal</span>
+            </h1>
+          </div>
+        </div>
+        <p class="brand-copy">
+          Unified omnichannel intake, standardized ICH case reporting, and
+          administrator visibility for trends and corrective action.
+        </p>
+      </div>
+
+      <nav class="nav-list" aria-label="Primary">
+        <button class="nav-btn active" data-view="intakeView">Omnichannel Intake</button>
+        <button class="nav-btn" data-view="casesView">Standardized Case Reporting</button>
+        <button class="nav-btn" data-view="dashboardView">Administrator Dashboard</button>
+      </nav>
+
+      <section class="sidebar-panel">
+        <h2>Platform goals</h2>
+        <ul>
+          <li>Capture mandatory ICH criteria consistently</li>
+          <li>Normalize reports across channels and reporter types</li>
+          <li>Monitor quality, trends, backlog, and corrective actions</li>
+        </ul>
+      </section>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Unified omnichannel safety platform</p>
+          <h2 id="viewTitle">Omnichannel Intake</h2>
+        </div>
+        <div class="topbar-actions">
+          <div class="summary-chip branded-chip">
+            <span class="label">Platform status</span>
+            <strong>Live demo</strong>
+          </div>
+          <a href="portal.html" class="ghost-btn link-btn">Open StellaSignal Connect</a>
+          <div class="summary-chip">
+            <span class="label">Cases in workspace</span>
+            <strong id="caseCountChip">0</strong>
+          </div>
+          <button id="resetDataBtn" class="ghost-btn" type="button">Reset demo data</button>
+        </div>
+      </header>
+
+      <section id="intakeView" class="view-panel active" aria-labelledby="viewTitle">
+        <div class="hero-card">
+          <div>
+            <p class="eyebrow">Capture once, standardize everywhere</p>
+            <h3>StellaSignal command center</h3>
+            <p>
+              Intake supports web, contact center, email, field medical, and digital/social sources.
+              All entries are validated against ICH minimum case criteria before they move into reporting.
+            </p>
+            <div class="hero-highlights">
+              <div class="highlight-pill">Mandatory ICH capture</div>
+              <div class="highlight-pill">Standardized case routing</div>
+              <div class="highlight-pill">Trend and CAPA visibility</div>
+            </div>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-box">
+              <span>Mandatory fields</span>
+              <strong>9</strong>
+            </div>
+            <div class="metric-box">
+              <span>Supported channels</span>
+              <strong>5</strong>
+            </div>
+          </div>
+        </div>
+
+        <section class="hub-ribbon" aria-label="Internal platform strengths">
+          <div class="hub-ribbon-item">
+            <strong>One intake model</strong>
+            <span>All channels normalize into a single safety case structure.</span>
+          </div>
+          <div class="hub-ribbon-item">
+            <strong>Operational visibility</strong>
+            <span>Monitor completeness, routing, backlog, and product-level patterns.</span>
+          </div>
+          <div class="hub-ribbon-item">
+            <strong>Corrective action support</strong>
+            <span>Surface trend spikes and recommended interventions for administrators.</span>
+          </div>
+        </section>
+
+        <div class="content-grid two-col">
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Case creation</p>
+                <h3>Create a new intake record</h3>
+              </div>
+              <span id="ichStatusBadge" class="status-badge warn">ICH incomplete</span>
+            </div>
+
+            <div class="form-consent-block">
+              <label class="consent-check" for="intakePrivacyConsent">
+                <input id="intakePrivacyConsent" type="checkbox" />
+                <span class="consent-copy">
+                  Please only proceed if you agree to the
+                  <a href="https://www.astellas.com/en/about/privacy-center/privacy-policy.en-is-pv-and-med-info" target="_blank" rel="noopener noreferrer">Astellas Privacy Notice here</a>
+                </span>
+              </label>
+              <p class="consent-helper">You must agree before completing this intake form.</p>
+            </div>
+
+            <form id="intakeForm" novalidate>
+              <fieldset id="intakeFormGate" class="form-gate" disabled>
+              <fieldset>
+                <legend>Channel and reporter context</legend>
+                <div class="form-grid two-col">
+                  <div>
+                    <label for="sourceChannel">Source channel</label>
+                    <select id="sourceChannel" name="sourceChannel">
+                      <option value="web">Web form</option>
+                      <option value="call-center">Call center</option>
+                      <option value="email">Email</option>
+                      <option value="field-medical">Field medical</option>
+                      <option value="social">Social / digital</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="reporterType">Reporter type</label>
+                    <select id="reporterType" name="reporterType">
+                      <option value="hcp">Healthcare professional</option>
+                      <option value="patient">Patient</option>
+                      <option value="carer">Caregiver</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-grid two-col">
+                  <div>
+                    <label for="reporterCountry">Reporter country <span class="required">*</span></label>
+                    <input id="reporterCountry" name="reporterCountry" placeholder="e.g. United Kingdom" />
+                  </div>
+                  <div>
+                    <label for="patientCountry">Patient country</label>
+                    <input id="patientCountry" name="patientCountry" placeholder="e.g. Germany" />
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Mandatory ICH minimum criteria</legend>
+                <div class="form-grid two-col">
+                  <div>
+                    <label for="patientId">Identifiable patient <span class="required">*</span></label>
+                    <input id="patientId" name="patientId" placeholder="Patient initials or ID" />
+                  </div>
+                  <div>
+                    <label for="patientAgeOrDob">Age or date of birth <span class="required">*</span></label>
+                    <input id="patientAgeOrDob" name="patientAgeOrDob" placeholder="e.g. 54 years / 1970-02-14" />
+                    <p class="helper-copy">Enter age as free text or DOB as YYYY-MM-DD. DOBs entered as today or later will be rejected.</p>
+                  </div>
+                </div>
+
+                <div class="form-grid two-col">
+                  <div>
+                    <label for="patientSex">Patient sex <span class="required">*</span></label>
+                    <select id="patientSex" name="patientSex">
+                      <option value="">Select</option>
+                      <option value="Female">Female</option>
+                      <option value="Male">Male</option>
+                      <option value="Intersex">Intersex</option>
+                      <option value="Unknown">Unknown</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="reporterName">Identifiable reporter <span class="required">*</span></label>
+                    <input id="reporterName" name="reporterName" placeholder="Name or initials" />
+                  </div>
+                </div>
+
+                <div class="form-grid two-col">
+                  <div>
+                    <label for="reporterContact">Reporter contact <span class="required">*</span></label>
+                    <input id="reporterContact" name="reporterContact" placeholder="Email or phone" />
+                  </div>
+                  <div>
+                    <label for="suspectProduct">Suspect product <span class="required">*</span></label>
+                    <input id="suspectProduct" name="suspectProduct" placeholder="Product name" />
+                  </div>
+                </div>
+
+                <div class="form-grid two-col">
+                  <div>
+                    <label for="dosageForm">Dosage form</label>
+                    <select id="dosageForm" name="dosageForm">
+                      <option value="">Select dosage form</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="expiryDate">Expiry date</label>
+                    <input id="expiryDate" name="expiryDate" type="date" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="batchLotSerialNumber">Batch / lot / serial number</label>
+                  <input id="batchLotSerialNumber" name="batchLotSerialNumber" placeholder="Enter the pack batch, lot, or serial number" />
+                  <div class="support-note soft-note inline-guidance">
+                    <strong>Where can this be found?</strong>
+                    <p>Look on the carton, blister, vial, ampoule, or bottle label near the expiry date. I’ll remind you later to add a packaging image asset for this field.</p>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="aeDescription">Adverse event description <span class="required">*</span></label>
+                  <textarea id="aeDescription" name="aeDescription" placeholder="Describe what happened in the reporter's own words"></textarea>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Clinical and operational enrichment</legend>
+                <div class="form-grid two-col">
+                  <div>
+                    <label for="serious">Serious?</label>
+                    <select id="serious" name="serious">
+                      <option value="unknown">Unknown</option>
+                      <option value="yes">Yes</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="priority">Operational priority</label>
+                    <select id="priority" name="priority">
+                      <option value="Routine">Routine</option>
+                      <option value="Priority">Priority</option>
+                      <option value="Critical">Critical</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-grid two-col">
+                  <div>
+                    <label for="caseStatus">Case status</label>
+                    <select id="caseStatus" name="caseStatus">
+                      <option value="New">New</option>
+                      <option value="Triage">Triage</option>
+                      <option value="Follow-up pending">Follow-up pending</option>
+                      <option value="Ready for review">Ready for review</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="contactConsent">Permission to contact for follow-up?</label>
+                    <select id="contactConsent" name="contactConsent">
+                      <option value="yes">Yes</option>
+                      <option value="no">No</option>
+                      <option value="unknown">Unknown</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div id="hcpFields" class="conditional-block">
+                  <div class="form-grid two-col">
+                    <div>
+                      <label for="hcpOrganization">Organization / site</label>
+                      <input id="hcpOrganization" name="hcpOrganization" placeholder="Hospital, clinic, pharmacy" />
+                    </div>
+                    <div>
+                      <label for="hcpSpecialty">Specialty</label>
+                      <input id="hcpSpecialty" name="hcpSpecialty" placeholder="e.g. Oncology" />
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="followUpNotes">Follow-up or corrective notes</label>
+                  <textarea id="followUpNotes" name="followUpNotes" placeholder="Capture any missing data, operational concerns, or next actions"></textarea>
+                </div>
+              </fieldset>
+
+              <div id="intakeError" class="inline-error hidden"></div>
+              <div class="button-row">
+                <button type="submit" class="primary-btn">Submit to case queue</button>
+                <button type="button" class="secondary-btn" id="clearFormBtn">Clear form</button>
+              </div>
+              </fieldset>
+            </form>
+          </section>
+
+          <section class="card sticky-card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Validation monitor</p>
+                <h3>ICH completeness and routing</h3>
+              </div>
+            </div>
+            <div id="missingCriteriaList" class="checklist-panel"></div>
+            <div class="rule-list">
+              <div class="rule-item">
+                <strong>Standardization rule</strong>
+                <p>All incoming reports map into one normalized case model regardless of source channel.</p>
+              </div>
+              <div class="rule-item">
+                <strong>Follow-up rule</strong>
+                <p>Incomplete minimum criteria or missing reporter contact automatically flag the case for follow-up.</p>
+              </div>
+              <div class="rule-item">
+                <strong>Corrective action rule</strong>
+                <p>Trend spikes or high incomplete rates trigger an admin action recommendation on the dashboard.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="casesView" class="view-panel" aria-label="Standardized Case Reporting">
+        <div class="content-grid two-col-wide">
+          <section class="card span-two">
+            <div class="card-header cases-toolbar">
+              <div>
+                <p class="eyebrow">Normalized reporting layer</p>
+                <h3>Standardized case records</h3>
+              </div>
+              <div class="filter-row">
+                <select id="filterChannel">
+                  <option value="all">All channels</option>
+                </select>
+                <select id="filterStatus">
+                  <option value="all">All statuses</option>
+                </select>
+                <select id="filterCompleteness">
+                  <option value="all">All completeness</option>
+                  <option value="complete">ICH complete</option>
+                  <option value="incomplete">Needs follow-up</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Case ID</th>
+                    <th>Intake date/time</th>
+                    <th>Channel</th>
+                    <th>Product</th>
+                    <th>Reporter</th>
+                    <th>Serious</th>
+                    <th>Status</th>
+                    <th>ICH</th>
+                    <th>Priority</th>
+                  </tr>
+                </thead>
+                <tbody id="casesTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Case detail</p>
+                <h3>Selected record</h3>
+              </div>
+            </div>
+            <div id="caseDetailPanel" class="detail-panel"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="dashboardView" class="view-panel" aria-label="Administrator Dashboard">
+        <div class="dashboard-grid">
+          <section class="card span-two">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Operational visibility</p>
+                <h3>Administrator dashboard</h3>
+              </div>
+              <span id="dashboardFilterStatus" class="status-badge success">All cases</span>
+            </div>
+            <div class="dashboard-filter-toolbar">
+              <div class="dashboard-filter-grid">
+                <div class="dashboard-filter-field">
+                  <label for="dashboardCountryFilter">Country</label>
+                  <select id="dashboardCountryFilter" multiple size="5" aria-describedby="dashboardCountryFilterHint">
+                  </select>
+                  <small id="dashboardCountryFilterHint" class="dashboard-filter-hint">Select one or more. Leave blank to include all countries.</small>
+                </div>
+                <div class="dashboard-filter-field">
+                  <label for="dashboardProductFilter">Product</label>
+                  <select id="dashboardProductFilter" multiple size="5" aria-describedby="dashboardProductFilterHint">
+                  </select>
+                  <small id="dashboardProductFilterHint" class="dashboard-filter-hint">Select one or more. Leave blank to include all products.</small>
+                </div>
+                <div class="dashboard-filter-field">
+                  <label for="dashboardAgeGroupFilter">Patient age group</label>
+                  <select id="dashboardAgeGroupFilter" multiple size="5" aria-describedby="dashboardAgeGroupFilterHint">
+                  </select>
+                  <small id="dashboardAgeGroupFilterHint" class="dashboard-filter-hint">Select one or more. Leave blank to include all age groups.</small>
+                </div>
+                <div class="dashboard-filter-field">
+                  <label for="dashboardSexFilter">Sex</label>
+                  <select id="dashboardSexFilter" multiple size="5" aria-describedby="dashboardSexFilterHint">
+                  </select>
+                  <small id="dashboardSexFilterHint" class="dashboard-filter-hint">Select one or more. Leave blank to include all sexes.</small>
+                </div>
+              </div>
+              <div class="dashboard-filter-actions">
+                <button id="dashboardResetFiltersBtn" type="button" class="secondary-btn">Clear filters</button>
+              </div>
+            </div>
+            <div id="dashboardFilterSummary" class="dashboard-filter-summary"></div>
+          </section>
+
+          <section class="card span-two">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Operational KPIs</p>
+                <h3>Filtered safety portfolio</h3>
+              </div>
+              <div class="card-header-actions dashboard-export-actions">
+                <button id="dashboardExportCsvBtn" type="button" class="secondary-btn">Export CSV</button>
+                <button id="dashboardExportTxtBtn" type="button" class="secondary-btn">Export TXT</button>
+              </div>
+            </div>
+            <div id="kpiGrid" class="kpi-grid"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Trend detection</p>
+                <h3>Cases by channel</h3>
+              </div>
+            </div>
+            <div id="channelTrendChart" class="trend-chart"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Geography lens</p>
+                <h3>Cases by country</h3>
+              </div>
+            </div>
+            <div id="countryTrendChart" class="trend-chart"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Quality lens</p>
+                <h3>Completeness by product</h3>
+              </div>
+            </div>
+            <div id="productTrendChart" class="trend-chart"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Demographics</p>
+                <h3>Cases by sex</h3>
+              </div>
+            </div>
+            <div id="sexTrendChart" class="trend-chart"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Demographics</p>
+                <h3>Cases by age group</h3>
+              </div>
+            </div>
+            <div id="ageTrendChart" class="trend-chart"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">MedDRA view</p>
+                <h3>Side effects by System Organ Class</h3>
+              </div>
+            </div>
+            <div id="socTrendChart" class="trend-chart"></div>
+            <div id="socCoverageSummary" class="dashboard-chart-summary"></div>
+          </section>
+
+          <section class="card span-two">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Corrective action engine</p>
+                <h3>Recommended interventions</h3>
+              </div>
+            </div>
+            <div id="actionList" class="action-list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data/referenceData.js"></script>
+  <script src="data/schema.js"></script>
+  <script src="data/mockCases.js"></script>
+  <script src="modules/intake.js"></script>
+  <script src="modules/cases.js"></script>
+  <script src="modules/dashboard.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
